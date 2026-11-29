@@ -1,16 +1,21 @@
 /**
- * assets/js/api-mock.js
+ * assets/js/api.js
  * Versão Client-Side Mock - DoaFácil (GitHub Pages)
+ * Version: 2.0.0 - 2026-11-26
  * 
  * API simulada que funciona 100% no navegador sem backend.
  * Usa sessionStorage para dados temporários (perde ao fechar navegador).
  */
 
+console.log('🚀 DoaFacil API v2.0.0 carregando...');
+
 const DoaFacilAPI = (() => {
   
   // ─── Inicializa dados mockados ─────────────────────────────
   function _initMockData() {
+    console.log('🔄 Inicializando dados mockados...');
     if (!sessionStorage.getItem('doafacil_mock_items')) {
+      console.log('✅ Criando 12 itens mockados no sessionStorage');
       const mockItems = [
         { id: 1, title: 'Sofá de 3 lugares', category: 'moveis', images: ['./assets/img/items/item1.jpg'], condition: 'bom', description: 'Sofá de 3 lugares em tecido cinza, muito confortável para sala de estar. Apresenta leve desgaste nos braços mas estrutura firme e estofado em bom estado. Medidas aproximadas: 2m de largura.', location: 'Copacabana, Rio de Janeiro - RJ', donor_id: 999, donor: { name: 'Maria S.', location: 'Copacabana, RJ', verified: true, phone: '(21) 98111-2233' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: '200cm x 90cm x 85cm', material: 'Tecido', color: 'Cinza', pickupMethod: 'Retirada no local' },
         { id: 2, title: 'Guarda-roupa 4 portas', category: 'moveis', images: ['./assets/img/items/item2.jpg'], condition: 'bom', description: 'Guarda-roupa espaçoso com 4 portas em madeira clara MDF. Possui espelho interno, gavetas funcionais e sem trincas ou danos estruturais. Ideal para quarto de casal. Necessita desmontagem para transporte.', location: 'Botafogo, Rio de Janeiro - RJ', donor_id: 998, donor: { name: 'João P.', location: 'Botafogo, RJ', verified: false, phone: '(21) 97222-3344' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: '180cm x 220cm x 60cm', material: 'MDF', color: 'Madeira clara', pickupMethod: 'Retirada no local' },
@@ -26,6 +31,9 @@ const DoaFacilAPI = (() => {
         { id: 12, title: 'Mochila escolar', category: 'escolar', images: ['./assets/img/items/item12.jpg'], condition: 'otimo', description: 'Mochila escolar tamanho médio, nova e sem uso. Possui 3 compartimentos com zíper, bolso lateral para garrafa, alças acolchoadas e costas reforçadas. Ótima para ensino fundamental e médio.', location: 'Santa Cruz, Rio de Janeiro - RJ', donor_id: 988, donor: { name: 'Olivia C.', location: 'Santa Cruz, RJ', verified: false, phone: '(21) 87222-3344' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: '45cm x 32cm x 18cm', material: 'Poliéster', color: 'Azul marinho', pickupMethod: 'Retirada no local' }
       ];
       sessionStorage.setItem('doafacil_mock_items', JSON.stringify(mockItems));
+      console.log('✅ 12 itens salvos no sessionStorage');
+    } else {
+      console.log('ℹ️ Itens já existem no sessionStorage');
     }
 
     if (!sessionStorage.getItem('doafacil_mock_users')) {
