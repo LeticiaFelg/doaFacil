@@ -89,21 +89,21 @@ const DoaFacilAPI = (() => {
   // ── Auth ────────────────────────────────────────────────────
   const Auth = {
     register(data) {
-      // Aceita qualquer dado - apenas salva o nome fornecido
+      // Sempre registra como Ana Silva (mesmo usuário do login)
       const newUser = {
-        id: Date.now(),
-        name: data.name || 'Usuário',
-        email: data.email || 'usuario@demo.com',
-        phone: data.phone || '',
-        cpf: data.cpf || '',
-        bairro: data.bairro || 'Rio de Janeiro',
-        address: data.address || data.bairro || 'Rio de Janeiro',
-        profileType: data.profileType || 'pessoa',
-        verified: false,
-        created_at: new Date().toISOString()
+        id: 12345,
+        name: 'Ana Silva',
+        email: 'ana.silva@email.com',
+        phone: '(21) 98765-4321',
+        cpf: '123.456.789-00',
+        bairro: 'Copacabana',
+        address: 'Copacabana, Rio de Janeiro - RJ',
+        profileType: 'pessoa',
+        verified: true,
+        created_at: '2024-01-15T10:00:00.000Z'
       };
 
-      const token = 'demo_token_' + newUser.id;
+      const token = 'demo_token_ana_silva';
       sessionStorage.setItem('doafacil_token', token);
       sessionStorage.setItem('doafacil_user', JSON.stringify(newUser));
       sessionStorage.setItem('doafacil_current_user', JSON.stringify(newUser));
@@ -113,26 +113,21 @@ const DoaFacilAPI = (() => {
     },
 
     login(credentials) {
-      // Aceita qualquer email/senha - apenas para demonstração
-      const email = credentials.email || 'usuario@demo.com';
-      
-      // Cria usuário temporário com apenas o nome do email
-      const userName = email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1);
-      
+      // Sempre loga com usuário demo fixo
       const user = {
-        id: Date.now(),
-        name: userName,
-        email: email,
-        phone: '',
-        cpf: '',
-        bairro: 'Rio de Janeiro',
-        address: 'Rio de Janeiro',
+        id: 12345,
+        name: 'Ana Silva',
+        email: 'ana.silva@email.com',
+        phone: '(21) 98765-4321',
+        cpf: '123.456.789-00',
+        bairro: 'Copacabana',
+        address: 'Copacabana, Rio de Janeiro - RJ',
         profileType: 'pessoa',
-        verified: false,
-        created_at: new Date().toISOString()
+        verified: true,
+        created_at: '2024-01-15T10:00:00.000Z'
       };
 
-      const token = 'demo_token_' + user.id;
+      const token = 'demo_token_ana_silva';
       sessionStorage.setItem('doafacil_token', token);
       sessionStorage.setItem('doafacil_user', JSON.stringify(user));
       sessionStorage.setItem('doafacil_current_user', JSON.stringify(user));
