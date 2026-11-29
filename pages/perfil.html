@@ -213,10 +213,10 @@
       }
 
       function clearStoredSession() {
-        localStorage.removeItem('doafacil_token');
-        localStorage.removeItem('doafacil_user');
-        localStorage.removeItem('doafacil_current_user');
-        localStorage.removeItem('doafacil_fallback_session');
+        sessionStorage.removeItem('doafacil_token');
+        sessionStorage.removeItem('doafacil_user');
+        sessionStorage.removeItem('doafacil_current_user');
+        sessionStorage.removeItem('doafacil_fallback_session');
       }
 
       function startSilentLoginRedirectCountdown(totalSeconds) {
@@ -401,17 +401,17 @@
       const STORAGE_CURRENT_USER_KEY = 'doafacil_current_user';
 
       function getCurrentUser() {
-        return JSON.parse(localStorage.getItem(STORAGE_CURRENT_USER_KEY) || 'null');
+        return JSON.parse(sessionStorage.getItem(STORAGE_CURRENT_USER_KEY) || 'null');
       }
 
       function saveCurrentUser(user) {
-        localStorage.setItem(STORAGE_CURRENT_USER_KEY, JSON.stringify(user));
+        sessionStorage.setItem(STORAGE_CURRENT_USER_KEY, JSON.stringify(user));
       }
 
       function updateStoredUser(user) {
-        const users = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || '[]');
+        const users = JSON.parse(sessionStorage.getItem(STORAGE_USERS_KEY) || '[]');
         const updated = users.map(u => u.email.toLowerCase() === user.email.toLowerCase() ? user : u);
-        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(updated));
+        sessionStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(updated));
       }
 
       function loadCurrentUserProfile() {
@@ -464,10 +464,10 @@
       });
 
       $(document).on('click', '#btn-logout', function () {
-        localStorage.removeItem(STORAGE_CURRENT_USER_KEY);
-        localStorage.removeItem('doafacil_token');
-        localStorage.removeItem('doafacil_user');
-        localStorage.removeItem('doafacil_fallback_session');
+        sessionStorage.removeItem(STORAGE_CURRENT_USER_KEY);
+        sessionStorage.removeItem('doafacil_token');
+        sessionStorage.removeItem('doafacil_user');
+        sessionStorage.removeItem('doafacil_fallback_session');
         window.location.href = 'login.html';
       });
 
@@ -478,18 +478,18 @@
         const confirmed = confirm('Tem certeza de que deseja apagar sua conta? Esta ação não pode ser desfeita.');
         if (!confirmed) return;
 
-        const users = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || '[]');
+        const users = JSON.parse(sessionStorage.getItem(STORAGE_USERS_KEY) || '[]');
         const remainingUsers = users.filter(u => u.email.toLowerCase() !== currentUser.email.toLowerCase());
-        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(remainingUsers));
+        sessionStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(remainingUsers));
 
-        const reservations = JSON.parse(localStorage.getItem('doafacil_reservations') || '[]');
+        const reservations = JSON.parse(sessionStorage.getItem('doafacil_reservations') || '[]');
         const remainingReservations = reservations.filter(r => r.receiverEmail.toLowerCase() !== currentUser.email.toLowerCase());
-        localStorage.setItem('doafacil_reservations', JSON.stringify(remainingReservations));
+        sessionStorage.setItem('doafacil_reservations', JSON.stringify(remainingReservations));
 
-        localStorage.removeItem(STORAGE_CURRENT_USER_KEY);
-        localStorage.removeItem('doafacil_token');
-        localStorage.removeItem('doafacil_user');
-        localStorage.removeItem('doafacil_fallback_session');
+        sessionStorage.removeItem(STORAGE_CURRENT_USER_KEY);
+        sessionStorage.removeItem('doafacil_token');
+        sessionStorage.removeItem('doafacil_user');
+        sessionStorage.removeItem('doafacil_fallback_session');
         alert('Sua conta foi apagada com sucesso.');
         window.location.href = 'login.html';
       });
@@ -568,4 +568,5 @@
 </script>
 </body>
 </html>
+
 
