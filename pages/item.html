@@ -586,8 +586,8 @@
       }
 
       DoaFacilAPI.Items.getById(itemId)
-        .done(function (item) {
-          renderItem(normalizeApiItem(item));
+        .done(function (response) {
+          renderItem(normalizeApiItem(response.item || response));
         })
         .fail(function () {
           renderFallbackItem(itemId);
