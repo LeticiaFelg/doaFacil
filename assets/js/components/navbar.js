@@ -11,7 +11,8 @@ authReady
     $('.brand-logo').attr('src', `${assetsPath}/img/Logo.webp`);
 
     function getCurrentUser() {
-      return JSON.parse(localStorage.getItem('doafacil_current_user') || 'null');
+      // Usa sessionStorage ao invés de localStorage
+      return JSON.parse(sessionStorage.getItem('doafacil_user') || sessionStorage.getItem('doafacil_current_user') || 'null');
     }
 
     const currentUser = getCurrentUser();
