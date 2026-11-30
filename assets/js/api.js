@@ -560,12 +560,43 @@ const DoaFacilAPI = (() => {
         return _mockError('Não autenticado', 401);
       }
 
-      const reservations = _getReservations().filter(r =>
-        (r.user_id === currentUser.id || r.donor_id === currentUser.id) &&
-        r.status === 'concluida'
-      );
+      const allItems = _getItems();
+      const reservations = _getReservations();
 
-      return _mockResponse({ history: reservations });
+      // Itens doados pelo usuário atual
+      const donated = allItems
+        .filter(item => item.donor_id === currentUser.id)
+        .map(item => ({
+          ...item,
+          receiver: 'Receptor',
+          reservation_date: item.created_at
+        }));
+
+      // Itens recebidos (reservas concluídas onde o usuário é receptor)
+      const received = reservations
+        .filter(r => r.user_id === currentUser.id && r.status === 'concluida')
+        .map(res => {
+          const item = allItems.find(i => i.id === res.item_id);
+          return {
+            ...item,
+            donor: item?.donor?.name || 'Doador',
+            reservation_date: res.created_at,
+            status: res.status
+          };
+        });
+
+      const summary = {
+        donated: donated.length,
+        received: received.length,
+        is_recurrent: donated.length >= 3
+      };
+
+      return _mockResponse({ 
+        user: currentUser, 
+        summary, 
+        donated, 
+        received 
+      });
     },
   };
 

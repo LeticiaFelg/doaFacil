@@ -437,8 +437,8 @@
 
       if (hasRealSession) {
         DoaFacilAPI.Users.getMe()
-          .done(function (user) {
-            applyProfile(user);
+          .done(function (response) {
+            applyProfile(response.user || response);
             loadProfileLists();
           })
           .fail(function () {

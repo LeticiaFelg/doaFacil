@@ -24,7 +24,7 @@
     <div class="user-context-bar">
       <div class="ctx-avatar" id="histCtxAvatar">👩‍💼</div>
       <div class="ctx-info">
-        <div class="ctx-name" id="histCtxName">Maria Clara Souza</div>
+        <div class="ctx-name" id="histCtxName">Carregando...</div>
         <div class="ctx-sub">Histórico pessoal de doações e recebimentos</div>
       </div>
       <div class="ctx-badge"><i class="bi bi-star-fill"></i> Doadora Recorrente</div>
@@ -134,16 +134,17 @@
     const STORAGE_RESERVATIONS_KEY = 'doafacil_reservations';
 
     function getCurrentUser() {
-      return JSON.parse(localStorage.getItem(STORAGE_CURRENT_USER_KEY) || 'null');
+      return JSON.parse(sessionStorage.getItem(STORAGE_CURRENT_USER_KEY) || 'null');
     }
 
     function loadStoredReservationsForUser(email) {
-      const reservations = JSON.parse(localStorage.getItem(STORAGE_RESERVATIONS_KEY) || '[]');
+      const reservations = JSON.parse(sessionStorage.getItem(STORAGE_RESERVATIONS_KEY) || '[]');
       return reservations.filter(res => res.receiverEmail && res.receiverEmail.toLowerCase() === email.toLowerCase());
     }
 
     function loadCurrentUserContext() {
-      const user = getCurrentUser();
+      // Carrega do sessionStorage ou da API
+      const user = DoaFacilAPI.Auth.getCurrentUser();
       if (!user) return;
 
       $('#histCtxName').text(user.name);
@@ -291,7 +292,10 @@
     function loadFallbackHistory() {
       doadoRows = $.map(mockDoado, normalizeDoado);
       recebidoRows = $.map(mockRecebido, normalizeRecebido);
-      updateUserContext({ name: 'Maria Clara Souza' }, { is_recurrent: true });
+      
+      // Usa dados do usuário atual ao invés de hardcoded
+      const currentUser = DoaFacilAPI.Auth.getCurrentUser();
+      updateUserContext(currentUser || { name: 'Usuário DoaFácil' }, { is_recurrent: false });
       updateMetrics({
         donated: doadoRows.length,
         received: recebidoRows.length,
