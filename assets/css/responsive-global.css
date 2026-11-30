@@ -40,6 +40,19 @@ img {
   .feed-area {
     width: 100% !important;
   }
+
+  /* Impact section: 2 colunas no tablet */
+  .impact-stats-row {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .impact-horizontal .impact-stat {
+    min-height: 140px !important;
+  }
+
+  .impact-horizontal {
+    padding: 24px 20px !important;
+  }
 }
 
 @media (max-width: 768px) {
@@ -55,6 +68,36 @@ img {
     grid-template-columns: 1fr !important;
     gap: 16px !important;
   }
+
+  /* Impact section: 2 colunas no mobile médio */
+  .impact-stats-row {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .impact-horizontal .impact-stat {
+    min-height: 120px !important;
+    padding: 18px 12px !important;
+  }
+
+  .impact-horizontal .impact-icon {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.5rem !important;
+  }
+
+  .impact-horizontal .impact-info .num {
+    font-size: 1.8rem !important;
+  }
+
+  .impact-horizontal .impact-info .lbl {
+    font-size: 0.8rem !important;
+  }
+
+  .impact-horizontal h3 {
+    font-size: 1.3rem !important;
+    margin-bottom: 20px !important;
+  }
 }
 
 @media (max-width: 576px) {
@@ -63,5 +106,48 @@ img {
   
   .main-layout {
     padding: 16px 10px !important;
+  }
+
+  /* Impact section: 2 colunas no mobile pequeno, mais compacto */
+  .impact-horizontal {
+    padding: 20px 12px !important;
+    border-radius: 20px !important;
+  }
+
+  .impact-stats-row {
+    gap: 10px !important;
+  }
+
+  .impact-horizontal .impact-stat {
+    min-height: 100px !important;
+    padding: 14px 10px !important;
+    border-radius: 16px !important;
+  }
+
+  .impact-horizontal .impact-icon {
+    width: 45px !important;
+    height: 45px !important;
+    font-size: 1.3rem !important;
+    border-radius: 12px !important;
+  }
+
+  .impact-horizontal .impact-info .num {
+    font-size: 1.5rem !important;
+  }
+
+  .impact-horizontal .impact-info .lbl {
+    font-size: 0.72rem !important;
+    line-height: 1.2;
+  }
+
+  .impact-horizontal h3 {
+    font-size: 1.1rem !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* Esconde os círculos decorativos no mobile */
+  .impact-horizontal::before,
+  .impact-horizontal::after {
+    display: none !important;
   }
 }
