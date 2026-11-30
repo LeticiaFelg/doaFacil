@@ -13,6 +13,124 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  
+  <style>
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+    
+    /* Confete animation */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #f0f;
+      animation: confetti-fall 3s ease-out forwards;
+      z-index: 9999;
+    }
+    
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    
+    /* Modal de sucesso */
+    .success-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .success-modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: slideUp 0.4s ease;
+      position: relative;
+      z-index: 9999;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .success-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: bounce 0.6s ease;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    
+    .success-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      margin-bottom: 15px;
+    }
+    
+    .success-message {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+    
+    .success-button {
+      background: var(--green-mid);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+    
+    .success-button:hover {
+      background: var(--green-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(45, 90, 39, 0.3);
+    }
+  </style>
 </head>
 <body>
 
@@ -610,6 +728,51 @@
     });
   
     $('#btn-reservar-item').prop('disabled', !$('#checkbox-habilitar-reserva').is(':checked'));
+    
+    // Validação ao clicar no botão sem checkbox marcado
+    $(document).on('click', '#btn-reservar-item', function(e) {
+      if (!$('#checkbox-habilitar-reserva').is(':checked')) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Alerta customizado
+        const alertDiv = $('<div>')
+          .css({
+            position: 'fixed',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            background: '#FFF3CD',
+            border: '2px solid #856404',
+            borderRadius: '12px',
+            padding: '20px 30px',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
+            zIndex: 10000,
+            textAlign: 'center',
+            maxWidth: '90%',
+            animation: 'fadeInScale 0.3s ease'
+          })
+          .html(`
+            <div style="font-size: 2rem; margin-bottom: 10px;">⚠️</div>
+            <div style="font-weight: 600; color: #856404; margin-bottom: 8px;">Atenção!</div>
+            <div style="color: #664d03; font-size: 0.95rem;">
+              Por favor, marque a caixinha confirmando que leu as informações do item antes de reservá-lo.
+            </div>
+          `);
+        
+        $('body').append(alertDiv);
+        
+        // Remove após 3 segundos
+        setTimeout(() => {
+          alertDiv.fadeOut(300, function() {
+            $(this).remove();
+          });
+        }, 3000);
+        
+        return false;
+      }
+    });
+    
     $(document).on('change', '#checkbox-habilitar-reserva', function () {
       if (currentItem?.status === 'disponivel') {
         const disabled = !$(this).is(':checked');
@@ -661,6 +824,63 @@
   
     // ── Confirmar reserva no modal ───────────────────────────
     // Substitui: confirmReserve() com querySelector + getElementById + bootstrap.Modal.getInstance
+    
+    // Função para criar confete
+    function createConfetti() {
+      const colors = ['#2D5A27', '#4A7C44', '#FFD700', '#FF6B6B', '#4ECDC4', '#95E1D3'];
+      const confettiCount = 100;
+      
+      for (let i = 0; i < confettiCount; i++) {
+        setTimeout(() => {
+          const confetti = $('<div>')
+            .addClass('confetti')
+            .css({
+              left: Math.random() * 100 + '%',
+              top: '-10px',
+              background: colors[Math.floor(Math.random() * colors.length)],
+              width: (Math.random() * 10 + 5) + 'px',
+              height: (Math.random() * 10 + 5) + 'px',
+              opacity: Math.random() * 0.7 + 0.3,
+              borderRadius: Math.random() > 0.5 ? '50%' : '0',
+              animationDuration: (Math.random() * 2 + 2) + 's',
+              animationDelay: '0s'
+            });
+          
+          $('body').append(confetti);
+          
+          setTimeout(() => confetti.remove(), 3000);
+        }, i * 20);
+      }
+    }
+    
+    // Função para mostrar modal de sucesso
+    function showSuccessModal(itemTitle) {
+      const modal = $(`
+        <div class="success-modal-overlay">
+          <div class="success-modal-content">
+            <div class="success-icon">🎉</div>
+            <div class="success-title">Item Reservado!</div>
+            <div class="success-message">
+              Parabéns! Você reservou <strong>"${itemTitle}"</strong> com sucesso.<br><br>
+              O próximo passo é entrar em contato com o doador via WhatsApp para combinar os detalhes da retirada.
+            </div>
+            <button class="success-button" onclick="$(this).closest('.success-modal-overlay').fadeOut(300, function() { $(this).remove(); })">
+              <i class="bi bi-check-circle"></i> Entendido
+            </button>
+          </div>
+        </div>
+      `);
+      
+      $('body').append(modal);
+      
+      // Fecha ao clicar fora
+      modal.on('click', function(e) {
+        if ($(e.target).hasClass('success-modal-overlay')) {
+          $(this).fadeOut(300, function() { $(this).remove(); });
+        }
+      });
+    }
+    
     $(document).on('click', '#btn-confirmar-reserva', function () {
       if (!DoaFacilAPI.Auth.isLoggedIn()) {
         window.location.href = './login.html';
@@ -711,7 +931,11 @@
             $('#location-title').html('<i class="bi bi-map" style="color:var(--green-mid)"></i> Localização exata');
             $('#location-map').html(buildMapIframe(item.mapAddress, 'Mapa da localização exata'));
 
-            alert('Item reservado com sucesso! Entre em contato via WhatsApp para combinar a retirada.');
+            // Cria confete e mostra modal de sucesso
+            createConfetti();
+            setTimeout(() => {
+              showSuccessModal(item.title || 'este item');
+            }, 500);
           }, 300);
         })
         .fail(function (jqXHR) {
