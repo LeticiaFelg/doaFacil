@@ -1,13 +1,13 @@
 /**
  * assets/js/api.js
  * Versão Client-Side Mock - DoaFácil (GitHub Pages)
- * Version: 2.0.0 - 2026-11-26
+ * Version: 2.1.0 - 2026-11-26
  * 
  * API simulada que funciona 100% no navegador sem backend.
  * Usa sessionStorage para dados temporários (perde ao fechar navegador).
  */
 
-console.log('🚀 DoaFacil API v2.0.0 carregando...');
+console.log('🚀 DoaFacil API v2.1.0 carregando...');
 
 const DoaFacilAPI = (() => {
   
@@ -17,18 +17,18 @@ const DoaFacilAPI = (() => {
     if (!sessionStorage.getItem('doafacil_mock_items')) {
       console.log('✅ Criando 12 itens mockados no sessionStorage');
       const mockItems = [
-        { id: 1, title: 'Sofá de 3 lugares', category: 'moveis', images: ['./assets/img/items/item1.jpg'], condition: 'bom', description: 'Sofá de 3 lugares em tecido cinza, muito confortável para sala de estar. Apresenta leve desgaste nos braços mas estrutura firme e estofado em bom estado. Medidas aproximadas: 2m de largura.', location: 'Copacabana, Rio de Janeiro - RJ', donor_id: 999, donor: { name: 'Maria S.', location: 'Copacabana, RJ', verified: true, phone: '(21) 98111-2233' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: '200cm x 90cm x 85cm', material: 'Tecido', color: 'Cinza', pickupMethod: 'Retirada no local' },
+        { id: 1, title: 'Sofá de 3 lugares', category: 'moveis', images: ['./assets/img/items/item1.jpg'], condition: 'bom', description: 'Sofá de 3 lugares em tecido cinza, muito confortável para sala de estar. Apresenta leve desgaste nos braços mas estrutura firme e estofado em bom estado. Medidas aproximadas: 2m de largura.', location: 'Copacabana, Rio de Janeiro - RJ', donor_id: 12345, donor: { name: 'Ana Silva', location: 'Copacabana, RJ', verified: true, phone: '(21) 98765-4321' }, status: 'reservado', created_at: '2026-05-19T10:00:00.000Z', dimensions: '200cm x 90cm x 85cm', material: 'Tecido', color: 'Cinza', pickupMethod: 'Retirada no local' },
         { id: 2, title: 'Guarda-roupa 4 portas', category: 'moveis', images: ['./assets/img/items/item2.jpg'], condition: 'bom', description: 'Guarda-roupa espaçoso com 4 portas em madeira clara MDF. Possui espelho interno, gavetas funcionais e sem trincas ou danos estruturais. Ideal para quarto de casal. Necessita desmontagem para transporte.', location: 'Botafogo, Rio de Janeiro - RJ', donor_id: 998, donor: { name: 'João P.', location: 'Botafogo, RJ', verified: false, phone: '(21) 97222-3344' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: '180cm x 220cm x 60cm', material: 'MDF', color: 'Madeira clara', pickupMethod: 'Retirada no local' },
-        { id: 3, title: 'Micro-ondas 30L', category: 'eletro', images: ['./assets/img/items/item3.jpg'], condition: 'otimo', description: 'Micro-ondas 30 litros funcionando perfeitamente. Testado e aprovado! Acompanha prato giratório original, manual de instruções e cabo de força. Potência 1200W, várias funções pré-programadas.', location: 'Tijuca, Rio de Janeiro - RJ', donor_id: 997, donor: { name: 'Ana C.', location: 'Tijuca, RJ', verified: true, phone: '(21) 96333-4455' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: '50cm x 40cm x 35cm', material: 'Metal e plástico', color: 'Branco', pickupMethod: 'Retirada no local' },
-        { id: 4, title: 'Kit roupas infantis', category: 'roupas', images: ['./assets/img/items/item4.jpg'], condition: 'otimo', description: 'Lote com aproximadamente 15 peças de roupas infantis tamanhos 4 a 8 anos. Inclui camisetas, calças, shorts e vestidos. Todas as peças bem conservadas, limpas e sem manchas. Marcas variadas de qualidade.', location: 'Méier, Rio de Janeiro - RJ', donor_id: 996, donor: { name: 'Carlos M.', location: 'Méier, RJ', verified: true, phone: '(21) 95444-5566' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: 'Tamanhos 4-8 anos', material: 'Algodão', color: 'Variadas', pickupMethod: 'Retirada no local' },
-        { id: 5, title: 'Mesa de escritório', category: 'moveis', images: ['./assets/img/items/item5.jpg'], condition: 'usado', description: 'Mesa retangular para escritório ou estudos, medindo 120x60cm. Apresenta alguns arranhões superficiais no tampo mas estrutura sólida e pés nivelados. Cor amadeirada escura, suporta computador e monitor tranquilamente.', location: 'Centro, Rio de Janeiro - RJ', donor_id: 995, donor: { name: 'Lia F.', location: 'Centro, RJ', verified: false, phone: '(21) 94555-6677' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: '120cm x 60cm x 75cm', material: 'MDP', color: 'Amadeirado escuro', pickupMethod: 'Retirada no local' },
+        { id: 3, title: 'Micro-ondas 30L', category: 'eletro', images: ['./assets/img/items/item3.jpg'], condition: 'otimo', description: 'Micro-ondas 30 litros funcionando perfeitamente. Testado e aprovado! Acompanha prato giratório original, manual de instruções e cabo de força. Potência 1200W, várias funções pré-programadas.', location: 'Tijuca, Rio de Janeiro - RJ', donor_id: 12345, donor: { name: 'Ana Silva', location: 'Copacabana, RJ', verified: true, phone: '(21) 98765-4321' }, status: 'disponivel', created_at: '2026-05-12T10:00:00.000Z', dimensions: '50cm x 40cm x 35cm', material: 'Metal e plástico', color: 'Branco', pickupMethod: 'Retirada no local' },
+        { id: 4, title: 'Kit roupas infantis', category: 'roupas', images: ['./assets/img/items/item4.jpg'], condition: 'otimo', description: 'Lote com aproximadamente 15 peças de roupas infantis tamanhos 4 a 8 anos. Inclui camisetas, calças, shorts e vestidos. Todas as peças bem conservadas, limpas e sem manchas. Marcas variadas de qualidade.', location: 'Méier, Rio de Janeiro - RJ', donor_id: 12345, donor: { name: 'Ana Silva', location: 'Copacabana, RJ', verified: true, phone: '(21) 98765-4321' }, status: 'concluido', created_at: '2026-05-08T10:00:00.000Z', dimensions: 'Tamanhos 4-8 anos', material: 'Algodão', color: 'Variadas', pickupMethod: 'Retirada no local' },
+        { id: 5, title: 'Mesa de escritório', category: 'moveis', images: ['./assets/img/items/item5.jpg'], condition: 'usado', description: 'Mesa retangular para escritório ou estudos, medindo 120x60cm. Apresenta alguns arranhões superficiais no tampo mas estrutura sólida e pés nivelados. Cor amadeirada escura, suporta computador e monitor tranquilamente.', location: 'Centro, Rio de Janeiro - RJ', donor_id: 12345, donor: { name: 'Ana Silva', location: 'Copacabana, RJ', verified: true, phone: '(21) 98765-4321' }, status: 'concluido', created_at: '2026-05-02T10:00:00.000Z', dimensions: '120cm x 60cm x 75cm', material: 'MDP', color: 'Amadeirado escuro', pickupMethod: 'Retirada no local' },
         { id: 6, title: 'Conjunto de panelas', category: 'utensilios', images: ['./assets/img/items/item6.jpg'], condition: 'bom', description: 'Conjunto de 5 panelas antiaderentes de qualidade. Inclui: panela pequena, média, grande, frigideira e caçarola. Revestimento antiaderente em bom estado, sem lascas. Cabos de baquelite resistentes ao calor.', location: 'Realengo, Rio de Janeiro - RJ', donor_id: 994, donor: { name: 'Paulo T.', location: 'Realengo, RJ', verified: false, phone: '(21) 93666-7788' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: 'Conjunto 5 peças', material: 'Alumínio antiaderente', color: 'Preto', pickupMethod: 'Retirada no local' },
-        { id: 7, title: 'Tênis esportivo 42', category: 'calcados', images: ['./assets/img/items/item7.jpg'], condition: 'bom', description: 'Tênis esportivo tamanho 42 masculino, pouco usado. Solado em excelente estado com boa aderência, cabedal sem rasgos. Ideal para caminhadas e corridas leves. Palmilha removível para higienização.', location: 'Jacarepaguá, Rio de Janeiro - RJ', donor_id: 993, donor: { name: 'Marcos L.', location: 'Jacarepaguá, RJ', verified: true, phone: '(21) 92777-8899' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: 'Tamanho 42', material: 'Sintético', color: 'Preto com detalhes brancos', pickupMethod: 'Retirada no local' },
-        { id: 8, title: 'Livros didáticos', category: 'escolar', images: ['./assets/img/items/item8.jpg'], condition: 'otimo', description: 'Coleção de livros didáticos do ensino médio (1º, 2º e 3º anos). Todas as matérias principais: Matemática, Português, História, Geografia, Física, Química e Biologia. Livros completos, sem anotações ou páginas faltando.', location: 'Vila Isabel, Rio de Janeiro - RJ', donor_id: 992, donor: { name: 'Beatriz N.', location: 'Vila Isabel, RJ', verified: false, phone: '(21) 91888-9900' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: 'Coleção 21 livros', material: 'Papel', color: 'Variadas', pickupMethod: 'Retirada no local' },
-        { id: 9, title: 'Cama solteiro', category: 'moveis', images: ['./assets/img/items/item9.jpg'], condition: 'bom', description: 'Cama de solteiro em madeira maciça com colchão de espuma D33 incluso. Estrutura firme sem rachaduras, colchão sem mofos ou manchas. Cabeceira simples e elegante. Já desmontada para facilitar o transporte.', location: 'Bonsucesso, Rio de Janeiro - RJ', donor_id: 991, donor: { name: 'Fernanda R.', location: 'Bonsucesso, RJ', verified: true, phone: '(21) 90999-0011' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: '190cm x 90cm', material: 'Madeira maciça', color: 'Natural', pickupMethod: 'Retirada no local' },
+        { id: 7, title: 'Tênis esportivo 42', category: 'calcados', images: ['./assets/img/items/item7.jpg'], condition: 'bom', description: 'Tênis esportivo tamanho 42 masculino, pouco usado. Solado em excelente estado com boa aderência, cabedal sem rasgos. Ideal para caminhadas e corridas leves. Palmilha removível para higienização.', location: 'Jacarepaguá, Rio de Janeiro - RJ', donor_id: 12345, donor: { name: 'Ana Silva', location: 'Copacabana, RJ', verified: true, phone: '(21) 98765-4321' }, status: 'concluido', created_at: '2026-04-15T10:00:00.000Z', dimensions: 'Tamanho 42', material: 'Sintético', color: 'Preto com detalhes brancos', pickupMethod: 'Retirada no local' },
+        { id: 8, title: 'Livros didáticos', category: 'escolar', images: ['./assets/img/items/item8.jpg'], condition: 'otimo', description: 'Coleção de livros didáticos do ensino médio (1º, 2º e 3º anos). Todas as matérias principais: Matemática, Português, História, Geografia, Física, Química e Biologia. Livros completos, sem anotações ou páginas faltando.', location: 'Vila Isabel, Rio de Janeiro - RJ', donor_id: 12345, donor: { name: 'Ana Silva', location: 'Copacabana, RJ', verified: true, phone: '(21) 98765-4321' }, status: 'concluido', created_at: '2026-04-28T10:00:00.000Z', dimensions: 'Coleção 21 livros', material: 'Papel', color: 'Variadas', pickupMethod: 'Retirada no local' },
+        { id: 9, title: 'Cama solteiro', category: 'moveis', images: ['./assets/img/items/item9.jpg'], condition: 'bom', description: 'Cama de solteiro em madeira maciça com colchão de espuma D33 incluso. Estrutura firme sem rachaduras, colchão sem mofos ou manchas. Cabeceira simples e elegante. Já desmontada para facilitar o transporte.', location: 'Bonsucesso, Rio de Janeiro - RJ', donor_id: 12345, donor: { name: 'Ana Silva', location: 'Copacabana, RJ', verified: true, phone: '(21) 98765-4321' }, status: 'concluido', created_at: '2026-04-03T10:00:00.000Z', dimensions: '190cm x 90cm', material: 'Madeira maciça', color: 'Natural', pickupMethod: 'Retirada no local' },
         { id: 10, title: 'Brinquedos variados', category: 'brinquedos', images: ['./assets/img/items/item10.jpg'], condition: 'bom', description: 'Lote com brinquedos infantis variados: quebra-cabeças (3-5 anos), carrinhos de metal e plástico, bonecas, jogos educativos e pelúcias. Tudo higienizado e em condições de uso. Aproximadamente 20 itens.', location: 'Sulacap, Rio de Janeiro - RJ', donor_id: 990, donor: { name: 'Renata M.', location: 'Sulacap, RJ', verified: false, phone: '(21) 89000-1122' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: 'Lote variado', material: 'Plástico e tecido', color: 'Variadas', pickupMethod: 'Retirada no local' },
-        { id: 11, title: 'Geladeira 280L', category: 'eletro', images: ['./assets/img/items/item11.jpg'], condition: 'usado', description: 'Geladeira Frost Free 280 litros, 2 portas. Funciona perfeitamente, congela bem. Apresenta pequenas marcas externas de uso mas interior limpo e conservado. Motor silencioso, selo A de eficiência energética.', location: 'Bangu, Rio de Janeiro - RJ', donor_id: 989, donor: { name: 'Hugo S.', location: 'Bangu, RJ', verified: true, phone: '(21) 88111-2233' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: '170cm x 65cm x 70cm', material: 'Metal', color: 'Branco', pickupMethod: 'Retirada no local' },
-        { id: 12, title: 'Mochila escolar', category: 'escolar', images: ['./assets/img/items/item12.jpg'], condition: 'otimo', description: 'Mochila escolar tamanho médio, nova e sem uso. Possui 3 compartimentos com zíper, bolso lateral para garrafa, alças acolchoadas e costas reforçadas. Ótima para ensino fundamental e médio.', location: 'Santa Cruz, Rio de Janeiro - RJ', donor_id: 988, donor: { name: 'Olivia C.', location: 'Santa Cruz, RJ', verified: false, phone: '(21) 87222-3344' }, status: 'disponivel', created_at: new Date().toISOString(), dimensions: '45cm x 32cm x 18cm', material: 'Poliéster', color: 'Azul marinho', pickupMethod: 'Retirada no local' }
+        { id: 11, title: 'Geladeira 280L', category: 'eletro', images: ['./assets/img/items/item11.jpg'], condition: 'usado', description: 'Geladeira Frost Free 280 litros, 2 portas. Funciona perfeitamente, congela bem. Apresenta pequenas marcas externas de uso mas interior limpo e conservado. Motor silencioso, selo A de eficiência energética.', location: 'Bangu, Rio de Janeiro - RJ', donor_id: 12345, donor: { name: 'Ana Silva', location: 'Copacabana, RJ', verified: true, phone: '(21) 98765-4321' }, status: 'concluido', created_at: '2026-03-14T10:00:00.000Z', dimensions: '170cm x 65cm x 70cm', material: 'Metal', color: 'Branco', pickupMethod: 'Retirada no local' },
+        { id: 12, title: 'Mochila escolar', category: 'escolar', images: ['./assets/img/items/item12.jpg'], condition: 'otimo', description: 'Mochila escolar tamanho médio, nova e sem uso. Possui 3 compartimentos com zíper, bolso lateral para garrafa, alças acolchoadas e costas reforçadas. Ótima para ensino fundamental e médio.', location: 'Santa Cruz, Rio de Janeiro - RJ', donor_id: 12345, donor: { name: 'Ana Silva', location: 'Copacabana, RJ', verified: true, phone: '(21) 98765-4321' }, status: 'concluido', created_at: '2026-03-20T10:00:00.000Z', dimensions: '45cm x 32cm x 18cm', material: 'Poliéster', color: 'Azul marinho', pickupMethod: 'Retirada no local' }
       ];
       sessionStorage.setItem('doafacil_mock_items', JSON.stringify(mockItems));
       console.log('✅ 12 itens salvos no sessionStorage');
@@ -41,7 +41,14 @@ const DoaFacilAPI = (() => {
     }
 
     if (!sessionStorage.getItem('doafacil_mock_reservations')) {
-      sessionStorage.setItem('doafacil_mock_reservations', JSON.stringify([]));
+      // Criar reservas fake para itens recebidos pela Ana Silva
+      const mockReservations = [
+        { id: 101, item_id: 2, user_id: 12345, donor_id: 998, status: 'concluida', created_at: '2026-04-25T10:00:00.000Z', message: 'Preciso muito deste guarda-roupa!' },
+        { id: 102, item_id: 10, user_id: 12345, donor_id: 990, status: 'concluida', created_at: '2026-04-18T10:00:00.000Z', message: 'Os brinquedos vão alegrar as crianças!' },
+        { id: 103, item_id: 6, user_id: 12345, donor_id: 994, status: 'concluida', created_at: '2026-04-10T10:00:00.000Z', message: 'Preciso das panelas para minha nova casa.' }
+      ];
+      sessionStorage.setItem('doafacil_mock_reservations', JSON.stringify(mockReservations));
+      console.log('✅ Reservas fake criadas');
     }
   }
 
@@ -203,7 +210,24 @@ const DoaFacilAPI = (() => {
       if (!user) {
         return _mockError('Não autenticado', 401);
       }
-      return _mockResponse({ user });
+
+      // Calcula estatísticas do usuário
+      const allItems = _getItems();
+      const reservations = _getReservations();
+      
+      const donated = allItems.filter(item => item.donor_id === user.id).length;
+      const received = reservations.filter(r => r.user_id === user.id && r.status === 'concluida').length;
+      
+      const userWithStats = {
+        ...user,
+        stats: {
+          donated,
+          received,
+          is_recurrent: donated >= 3
+        }
+      };
+
+      return _mockResponse({ user: userWithStats });
     },
 
     getById(id) {
